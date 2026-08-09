@@ -3277,8 +3277,10 @@
   }
 
   function updateOpLockState(){
-    const activeMine = myOperations.some(o => o.status === 'pending' || o.status === 'in_progress');
-    const activeAgainstMe = incomingThreatOps.some(o => o.status === 'pending' || o.status === 'in_progress');
+    // فقط عملیاتی که واقعاً تأیید و «در حال انجام» شده باشد قفل ایجاد می‌کند؛
+    // تا وقتی درخواست فقط «در انتظار تأیید مدیر» است، هم می‌توان خرید کرد و هم کشور مدافع از حمله بی‌خبر می‌ماند.
+    const activeMine = myOperations.some(o => o.status === 'in_progress' || o.status === 'approved');
+    const activeAgainstMe = incomingThreatOps.some(o => o.status === 'in_progress' || o.status === 'approved');
     gameState.opLocked = activeMine || activeAgainstMe;
 
     const banner = document.getElementById('opLockBanner');
